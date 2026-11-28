@@ -1,0 +1,46 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# C++ / Arduino / PlatformIO
+.pio/
+build/
+*.bin
+*.elf
+*.hex
+*.map
+*.o
+*.out
+
+# Dados temporarios de coleta local
+historico_*.csv
+*_experimento.csv
+ensaio_*.csv
+
+# IDEs e Sistema Operacional
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.sw?
