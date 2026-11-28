@@ -1,11 +1,13 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const projectDirectory = resolve(scriptDirectory, '..');
-const htmlPath = resolve(projectDirectory, 'dist/index.html');
-const headerPath = resolve(projectDirectory, '..', 'pagina_web.h');
+const experimentDirectory = resolve(projectDirectory, '..');
+const experimentSlug = basename(experimentDirectory);
+const htmlPath = resolve(projectDirectory, 'dist', 'index.html');
+const headerPath = resolve(experimentDirectory, 'firmware', experimentSlug, 'pagina_web.h');
 const html = await readFile(htmlPath, 'utf8');
 const delimiter = 'rawliteral';
 

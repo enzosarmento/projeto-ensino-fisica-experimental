@@ -1,5 +1,5 @@
 {
-  "name": "painel-sensor-pressao",
+  "name": "painel-sensor-pressao-boyle-mariotte",
   "private": true,
   "version": "1.0.0",
   "type": "module",

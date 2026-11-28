@@ -1,3 +1,21 @@
+/*
+ * Experimento: Sensor de Pressao Manometrica (Aparelho de Boyle-Mariotte)
+ * Plataforma:  ESP32 + Transdutor 30 PSI (0,5–4,5 V) + Display LCD 16x2 (I2C)
+ *
+ * Pinagem padrao:
+ *   - Sensor (via divisor resistivo 10 kOhm / 20 kOhm): GPIO 34 (ADC1)
+ *   - SDA: GPIO 21 | SCL: GPIO 22 | LCD 16x2 I2C em 0x3F
+ *   - Nao conectar saida 5 V diretamente ao GPIO do ESP32.
+ *
+ * Rede Wi-Fi (Access Point):
+ *   - SSID: sensor-pressao-boyle-mariotte (rede aberta)
+ *   - Painel Web: http://192.168.4.1
+ *   - API JSON:   http://192.168.4.1/dados
+ *
+ * Saida Serial (9600 baud):
+ *   - Formato CSV: tensao_V,pressao_psi,pressao_bar
+ */
+
 #include <WiFi.h>
 #include <WebServer.h>
 #include <Wire.h>

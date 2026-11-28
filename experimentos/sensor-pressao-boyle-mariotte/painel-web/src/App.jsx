@@ -9,6 +9,7 @@ import {
   Filler,
   Tooltip,
 } from 'chart.js';
+import './App.css';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Filler, Tooltip);
 

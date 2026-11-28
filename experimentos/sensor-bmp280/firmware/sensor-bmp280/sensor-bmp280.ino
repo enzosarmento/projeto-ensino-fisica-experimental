@@ -1,3 +1,21 @@
+/*
+ * Experimento: Sensor BMP280 (Temperatura e Pressao Barometrica)
+ * Plataforma:  ESP32 + Sensor BMP280 (I2C) + Display LCD 16x2 (I2C)
+ *
+ * Pinagem padrao (I2C):
+ *   - SDA: GPIO 21
+ *   - SCL: GPIO 22
+ *   - Enderecos I2C: BMP280 em 0x76 ou 0x77 | LCD 16x2 em 0x27
+ *
+ * Rede Wi-Fi (Access Point):
+ *   - SSID: sensor-bmp280 (rede aberta)
+ *   - Painel Web: http://192.168.4.1
+ *   - API JSON:   http://192.168.4.1/dados
+ *
+ * Saida Serial (115200 baud):
+ *   - Formato CSV: temperatura_C,pressao_hPa
+ */
+
 #include <WiFi.h>
 #include <WebServer.h>
 #include <Wire.h>
@@ -5,118 +23,129 @@
 #include <Adafruit_BMP280.h>
 #include <LiquidCrystal_I2C.h>
 
-// Importa a página web que está na outra aba
-#include "pagina_web.h" 
+#include "pagina_web.h"
 
-// ==========================================
-// CONFIGURAÇÕES DA REDE WI-FI (MODO ACCESS POINT)
-// ==========================================
 const char* ssid = "sensor-bmp280";
-const char* password = ""; 
+const unsigned long intervaloLeituraMs = 2000;
 
 WebServer server(80);
-
-// Configura o LCD (Endereço 0x27) e o Sensor BMP280
-LiquidCrystal_I2C lcd(0x27, 16, 2); 
+LiquidCrystal_I2C lcd(0x27, 16, 2);
 Adafruit_BMP280 bmp;
 
-// Variáveis globais para os dados e temporizador
-float temperatura = 0.0;
-float pressao = 0.0;
+float temperatura = 0.0f;
+float pressao = 0.0f;
 unsigned long tempoAnterior = 0;
-const long intervalo = 2000; // Atualiza as leituras a cada 2 segundos (2000 ms)
 
-// ==========================================
-// ROTAS DO SERVIDOR WEB
-// ==========================================
 void enviarPaginaHtml() {
-  // Envia o conteúdo da variável 'pagina_html' (que está no arquivo .h) para o navegador
-  server.send_P(200, "text/html", pagina_html);
+  server.sendHeader("Cache-Control", "no-store");
+  server.send_P(200, "text/html; charset=utf-8", pagina_html);
 }
 
 void enviarDadosJson() {
-  // Cria o JSON com os dados reais para o React consumir
-  String json = "{\"temperatura\": " + String(temperatura) + ", \"pressao\": " + String(pressao) + "}";
-  server.send(200, "application/json", json);
+  char json[128];
+  snprintf(
+      json,
+      sizeof(json),
+      "{\"temperatura\":%.2f,\"pressao\":%.2f,\"tempoMs\":%lu}",
+      temperatura,
+      pressao,
+      millis());
+  server.sendHeader("Cache-Control", "no-store");
+  server.send(200, "application/json; charset=utf-8", json);
 }
 
-// ==========================================
-// SETUP - INICIALIZAÇÃO
-// ==========================================
+void enviarNaoEncontrado() {
+  server.send(404, "text/plain; charset=utf-8", "Rota nao encontrada");
+}
+
+void atualizarLeitura() {
+  temperatura = bmp.readTemperature();
+  pressao = bmp.readPressure() / 100.0f;
+
+  char linha[17];
+  snprintf(linha, sizeof(linha), "Temp: %5.2f C   ", temperatura);
+  linha[16] = '\0';
+  lcd.setCursor(0, 0);
+  lcd.print(linha);
+
+  snprintf(linha, sizeof(linha), "Pres:%7.2f hPa", pressao);
+  linha[16] = '\0';
+  lcd.setCursor(0, 1);
+  lcd.print(linha);
+
+  // Saida CSV para coleta via USB / Serial Plotter.
+  Serial.print(temperatura, 2);
+  Serial.print(",");
+  Serial.println(pressao, 2);
+}
+
 void setup() {
   Serial.begin(115200);
+  Wire.begin(21, 22);
 
-  // 1. Inicializa o LCD
   lcd.init();
   lcd.backlight();
   lcd.setCursor(0, 0);
-  lcd.print("Criando Wi-Fi...");
+  lcd.print("Inicializando...");
 
-  // 2. Inicializa o Sensor BMP280 (Endereço 0x76)
-  if (!bmp.begin(0x76)) {
-    Serial.println("Erro: BMP280 não encontrado!");
+  if (!bmp.begin(0x76) && !bmp.begin(0x77)) {
+    Serial.println("Erro: sensor BMP280 nao encontrado (0x76/0x77)!");
     lcd.clear();
-    lcd.print("Erro Sensor!");
-    while (1); // Trava o código se o sensor falhar
+    lcd.setCursor(0, 0);
+    lcd.print("Erro BMP280!");
+    while (true) {
+      delay(1000);
+    }
   }
-  
-  // Configuração recomendada de amostragem
-  bmp.setSampling(Adafruit_BMP280::MODE_NORMAL,
-                  Adafruit_BMP280::SAMPLING_X2,
-                  Adafruit_BMP280::SAMPLING_X16,
-                  Adafruit_BMP280::FILTER_X16,
-                  Adafruit_BMP280::STANDBY_MS_500);
 
-  // 3. Cria a própria rede Wi-Fi
-  WiFi.softAP(ssid, password);
-  IPAddress IP = WiFi.softAPIP();
-  
-  Serial.println("\n--- Rede Wi-Fi Criada ---");
-  Serial.print("Nome da Rede: "); Serial.println(ssid);
-  Serial.print("Senha: "); Serial.println(password);
-  Serial.print("Endereço IP (Acesse no navegador): "); Serial.println(IP);
+  bmp.setSampling(
+      Adafruit_BMP280::MODE_NORMAL,
+      Adafruit_BMP280::SAMPLING_X2,
+      Adafruit_BMP280::SAMPLING_X16,
+      Adafruit_BMP280::FILTER_X16,
+      Adafruit_BMP280::STANDBY_MS_500);
 
-  // Mostra o IP no LCD para facilitar o acesso
+  WiFi.mode(WIFI_AP);
+  if (!WiFi.softAP(ssid)) {
+    Serial.println("Erro ao criar a rede Wi-Fi.");
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Erro no Wi-Fi!");
+    while (true) {
+      delay(1000);
+    }
+  }
+
+  server.on("/", HTTP_GET, enviarPaginaHtml);
+  server.on("/dados", HTTP_GET, enviarDadosJson);
+  server.onNotFound(enviarNaoEncontrado);
+  server.begin();
+
+  const IPAddress ip = WiFi.softAPIP();
+  Serial.println("--- Rede Wi-Fi criada ---");
+  Serial.print("Rede: ");
+  Serial.println(ssid);
+  Serial.print("Acesse: http://");
+  Serial.println(ip);
+
   lcd.clear();
   lcd.setCursor(0, 0);
-  lcd.print("Rede Criada!");
+  lcd.print("Wi-Fi: BMP280");
   lcd.setCursor(0, 1);
-  lcd.print(IP); 
-  delay(3000); 
-
-  // 4. Configura as respostas do Servidor Web
-  server.on("/", enviarPaginaHtml);       // Quando acessar o IP, manda a página do React
-  server.on("/dados", enviarDadosJson);   // Quando o React pedir, manda os dados do sensor
-  server.begin();
-  
+  lcd.print(ip);
+  delay(2500);
   lcd.clear();
+
+  atualizarLeitura();
+  tempoAnterior = millis();
 }
 
-// ==========================================
-// LOOP PRINCIPAL
-// ==========================================
 void loop() {
-  // Mantém o servidor web ouvindo e respondendo aos navegadores conectados
   server.handleClient();
 
-  // Verifica se já passaram 2 segundos desde a última leitura
-  unsigned long tempoAtual = millis();
-  if (tempoAtual - tempoAnterior >= intervalo) {
+  const unsigned long tempoAtual = millis();
+  if (tempoAtual - tempoAnterior >= intervaloLeituraMs) {
     tempoAnterior = tempoAtual;
-
-    // Faz a leitura atualizada do sensor
-    temperatura = bmp.readTemperature();
-    pressao = bmp.readPressure() / 100.0F;
-
-    // Atualiza as informações no display LCD
-    lcd.setCursor(0, 0);
-    lcd.print("Temp: ");
-    lcd.print(temperatura);
-    lcd.print(" C  "); 
-
-    lcd.setCursor(0, 1);
-    lcd.print("Pres: ");
-    lcd.print(pressao);
-    lcd.print(" hPa");
+    atualizarLeitura();
   }
 }

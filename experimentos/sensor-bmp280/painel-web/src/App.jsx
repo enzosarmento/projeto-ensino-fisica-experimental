@@ -15,26 +15,15 @@ ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Filler, 
 
 const maxPontosGrafico = 20;
 
-function exportarCsv(dados, sensor) {
-  if (dados.length === 0) {
+function baixarArquivoCsv(nomeArquivo, cabecalho, linhasDados) {
+  if (linhasDados.length === 0) {
     return;
   }
 
-  const configuracoes = {
-    temperatura: {
-      coluna: 'Temperatura_C',
-      arquivo: 'bmp280_temperatura.csv',
-    },
-    pressao: {
-      coluna: 'Pressao_hPa',
-      arquivo: 'bmp280_pressao.csv',
-    },
-  };
-  const config = configuracoes[sensor];
   const escapar = (valor) => `"${String(valor).replaceAll('"', '""')}"`;
   const linhas = [
-    ['Horario', config.coluna].map(escapar).join(','),
-    ...dados.map((item) => [item.horarioCompleto, item[sensor]].map(escapar).join(',')),
+    cabecalho.map(escapar).join(','),
+    ...linhasDados.map((linha) => linha.map(escapar).join(',')),
   ];
   const blob = new Blob([`\uFEFF${linhas.join('\r\n')}`], {
     type: 'text/csv;charset=utf-8;',
@@ -42,11 +31,38 @@ function exportarCsv(dados, sensor) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = config.arquivo;
+  link.download = nomeArquivo;
   document.body.appendChild(link);
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
+}
+
+function exportarCsv(dados, tipo) {
+  const configuracoes = {
+    temperatura: {
+      arquivo: 'bmp280_temperatura.csv',
+      cabecalho: ['Horario', 'Temperatura_C'],
+      mapear: (item) => [item.horarioCompleto, item.temperatura],
+    },
+    pressao: {
+      arquivo: 'bmp280_pressao.csv',
+      cabecalho: ['Horario', 'Pressao_hPa'],
+      mapear: (item) => [item.horarioCompleto, item.pressao],
+    },
+    completo: {
+      arquivo: 'historico_bmp280.csv',
+      cabecalho: ['Horario', 'Temperatura_C', 'Pressao_hPa'],
+      mapear: (item) => [item.horarioCompleto, item.temperatura, item.pressao],
+    },
+  };
+
+  const config = configuracoes[tipo];
+  if (!config) {
+    return;
+  }
+
+  baixarArquivoCsv(config.arquivo, config.cabecalho, dados.map(config.mapear));
 }
 
 function CartaoGrafico({ titulo, unidade, dados, cor, fundo, sensor }) {
@@ -195,6 +211,14 @@ export default function App() {
           <h2>Histórico da sessão</h2>
           <p>Exibindo os últimos {maxPontosGrafico} pontos em cada gráfico</p>
         </div>
+        <button
+          className="download"
+          type="button"
+          onClick={() => exportarCsv(historico, 'completo')}
+          disabled={historico.length === 0}
+        >
+          Baixar CSV Completo
+        </button>
       </div>
 
       <div className="charts">

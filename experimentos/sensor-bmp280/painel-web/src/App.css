@@ -196,6 +196,7 @@ footer {
   .topbar,
   .section-heading {
     align-items: flex-start;
+    flex-wrap: wrap;
   }
 
   .topbar {
