@@ -7,7 +7,7 @@ from typing import Optional, TextIO
 import csv
 import sys
 
-from medidor_pressao.models import LeituraPressao
+from sensor_pressao.models import LeituraPressao
 
 
 class CSVLogger:

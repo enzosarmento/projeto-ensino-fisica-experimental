@@ -7,7 +7,7 @@ import sys
 import serial
 import serial.tools.list_ports
 
-from medidor_pressao.models import LeituraPressao
+from sensor_pressao.models import LeituraPressao
 
 
 class SerialReader:

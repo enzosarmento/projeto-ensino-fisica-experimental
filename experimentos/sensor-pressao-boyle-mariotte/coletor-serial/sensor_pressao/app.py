@@ -3,10 +3,10 @@ Orquestrador da aplicação de medição de pressão.
 """
 
 import sys
-from medidor_pressao.config import Config
-from medidor_pressao.serial_client import SerialReader
-from medidor_pressao.csv_logger import CSVLogger
-from medidor_pressao.dashboard import DashboardPressao
+from sensor_pressao.config import Config
+from sensor_pressao.serial_client import SerialReader
+from sensor_pressao.csv_logger import CSVLogger
+from sensor_pressao.dashboard import DashboardPressao
 
 
 def executar_aplicacao(config: Config) -> None:

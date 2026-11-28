@@ -8,9 +8,13 @@ import argparse
 import sys
 from pathlib import Path
 
-from medidor_pressao.config import Config
-from medidor_pressao.serial_client import SerialReader
-from medidor_pressao.app import executar_aplicacao
+BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+from sensor_pressao.config import Config
+from sensor_pressao.serial_client import SerialReader
+from sensor_pressao.app import executar_aplicacao
 
 
 def criar_argument_parser() -> argparse.ArgumentParser:
