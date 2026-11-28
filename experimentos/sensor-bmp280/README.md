@@ -4,7 +4,7 @@ Módulo de aquisição em tempo real de **temperatura (°C)** e **pressão barom
 
 ---
 
-## 🎓 Visão Geral e Aplicação Didática
+## Visão Geral e Aplicação Didática
 
 Este experimento dá continuidade direta à proposta investigativa de **Stuchi & Paz (2021)** (*O experimento de dilatação do ar com Arduino*), modernizando a coleta de dados com **ESP32**, ponto de acesso Wi-Fi e exportação automática em CSV.
 
@@ -14,7 +14,7 @@ Aplicações em sala de aula e divulgação científica:
 
 ---
 
-## 📁 Estrutura do Módulo
+## Estrutura do Módulo
 
 ```text
 sensor-bmp280/
@@ -34,7 +34,7 @@ sensor-bmp280/
 
 ---
 
-## 🔌 Hardware e Esquema de Ligação
+## Hardware e Esquema de Ligação
 
 - **Microcontrolador:** ESP32 DevKit
 - **Sensor:** Módulo **BMP280** (barramento I2C, detectado automaticamente em `0x76` ou `0x77`)
@@ -51,7 +51,7 @@ sensor-bmp280/
 
 ---
 
-## 🚀 Como Compilar e Executar
+## Como Compilar e Executar
 
 ### 1. Compilar o painel web (opcional, se alterar o React)
 ```bash
@@ -76,7 +76,7 @@ O script gera o pacote único em `dist/index.html` e atualiza automaticamente `f
 
 ---
 
-## 📊 Formato de Dados e Exportação CSV
+## Formato de Dados e Exportação CSV
 
 - **API HTTP:** `GET /dados` retorna JSON no formato:
   ```json

@@ -4,16 +4,16 @@ Sistema modular de aquisição de dados de pressão manométrica para o estudo d
 
 ---
 
-## 🎓 Visão Geral e Aplicação Didática
+## Visão Geral e Aplicação Didática
 
-Desenvolvido para modernizar práticas do Laboratório de Física Experimental II da UESC e potencializar demonstrações no **PARCON/UESC** e **Caminhão com Ciência** (*Sarmento & Stuchi, 2026*), este experimento utiliza um transdutor de pressão industrial de aço inoxidável (`30 PSI`) acoplado a um aparelho de Boyle-Mariotte.
+Desenvolvido para modernizar práticas do Laboratório de Física Experimental II da UESC e potencializar demonstrações no **PARCON/UESC** e no **Projeto Caminhão com Ciência**, este experimento utiliza um transdutor de pressão industrial de aço inoxidável (`30 PSI`) acoplado a um aparelho de Boyle-Mariotte.
 
 - **Divulgação científica:** leitura imediata em `PSI` e `BAR` no display LCD e no painel web acessível via smartphone, favorecendo a observação fenomenológica durante demonstrações.
 - **Aprofundamento acadêmico:** exportação em CSV pelo navegador ou coleta via porta serial USB para análise quantitativa ($P \times V$, regressões e verificação da Lei de Boyle) em ambiente de Física em Tempo Real (*Rocha & Guadagnini, 2014*).
 
 ---
 
-## 📁 Estrutura do Módulo
+## Estrutura do Módulo
 
 ```text
 sensor-pressao-boyle-mariotte/
@@ -44,7 +44,7 @@ sensor-pressao-boyle-mariotte/
 
 ---
 
-## 🔌 Hardware e Esquema de Ligação
+## Hardware e Esquema de Ligação
 
 - **Microcontrolador:** ESP32 DevKit
 - **Transdutor de pressão:** 30 PSI com saída analógica de `0,5 V` a `4,5 V`
@@ -61,7 +61,7 @@ sensor-pressao-boyle-mariotte/
 
 ---
 
-## 🚀 Como Compilar e Executar
+## Como Compilar e Executar
 
 ### 1. Painel React servido pelo ESP32
 Para recompilar a interface web e atualizar `pagina_web.h`:
@@ -109,7 +109,7 @@ python main.py --csv ensaio_01.csv --todas-leituras
 
 ---
 
-## 📊 Formato de Dados e Exportação CSV
+## Formato de Dados e Exportação CSV
 
 - **API HTTP:** `GET /dados` retorna JSON no formato:
   ```json

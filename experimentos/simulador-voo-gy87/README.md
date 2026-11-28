@@ -4,7 +4,7 @@ Simulador de voo 3D em *wireframe* com HUD de aviação em tempo real, controlad
 
 ---
 
-## 🎓 Aplicação Didática
+## Aplicação Didática
 
 Além da demonstração interativa em exposições científicas, este módulo ilustra conceitos aplicados de Física e Instrumentação:
 - **Cinemática rotacional e orientação 3D:** visualização intuitiva dos ângulos de Euler (**Roll**, **Pitch** e **Yaw**) acoplados ao movimento físico do sensor.
@@ -13,7 +13,7 @@ Além da demonstração interativa em exposições científicas, este módulo il
 
 ---
 
-## 📁 Estrutura do Módulo
+## Estrutura do Módulo
 
 ```text
 simulador-voo-gy87/
@@ -40,7 +40,7 @@ simulador-voo-gy87/
 
 ---
 
-## 🔌 Hardware e Esquema de Ligação
+## Hardware e Esquema de Ligação
 
 1. **Display (`assets/display-oled.jpeg`):** OLED 0.96" 128×64 I2C (4 pinos: `GND`, `VCC`, `SCL`, `SDA`, driver SSD1306 — ou variante SH1106 ajustável em `config.h`).
 2. **Sensor (`assets/sensor-gy87.jpeg`):** Módulo **GY-87 (10-DOF)** com:
@@ -85,7 +85,7 @@ Segurando o GY-87 com os componentes para cima e a fileira de pinos voltada para
 
 ---
 
-## 🚀 Como Compilar, Gravar e Testar
+## Como Compilar, Gravar e Testar
 
 ### Opção 1: Arduino IDE
 1. Instale o suporte de placas **esp32** (Espressif Systems) pelo Gerenciador de Placas.
@@ -112,7 +112,7 @@ O executável valida as equações de calibração do BMP180, o filtro de Mahony
 
 ---
 
-## 🎮 Controles e Modos de Câmera
+## Controles e Modos de Câmera
 
 - **Botão `BOOT` (`GPIO 0`) do ESP32:**
   - **Clique curto:** alterna entre os 3 modos de visualização:
@@ -130,7 +130,7 @@ O executável valida as equações de calibração do BMP180, o filtro de Mahony
 
 ---
 
-## 🛠️ Solução de Problemas
+## Solução de Problemas
 
 - **Display com 2 colunas deslocadas ou faixa de ruído na lateral:** alguns OLEDs genéricos usam controlador **SH1106** em vez de SSD1306. Em [firmware/simulador-voo-gy87/config.h](firmware/simulador-voo-gy87/config.h), altere `#define OLED_DRIVER_SH1106 0` para `1`.
 - **Imagem de ponta-cabeça:** altere `#define OLED_FLIP_180 0` para `1` em `config.h`.

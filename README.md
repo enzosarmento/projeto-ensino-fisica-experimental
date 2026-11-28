@@ -9,9 +9,9 @@ Repositório de desenvolvimento de sistemas embarcados, aquisição automática 
 
 ---
 
-## 🎯 O que é este Projeto e Para que Serve?
+## O que é este Projeto e Para que Serve?
 
-Embora o trabalho de iniciação à docência apresentado no resumo de referência tenha como recorte inicial uma aplicação no estudo dos **gases ideais** no Laboratório de Física Experimental II da UESC, a proposta estruturante deste repositório é **ampla e modular**: construir uma **plataforma aberta de experimentação científica com microcontroladores (Arduino, ESP32 e afins)** aplicável a **qualquer área da Física** — Termodinâmica, Mecânica, Óptica, Ondulatória, Eletromagnetismo e Instrumentação.
+Voltado à inovação e modernização das práticas do Laboratório de Física Experimental II e demais laboratórios didáticos da UESC, este repositório oferece uma **plataforma aberta, modular e reprodutível de experimentação científica com microcontroladores (Arduino, ESP32 e afins)** aplicável a **qualquer área da Física** — Termodinâmica (como o estudo de gases ideais), Mecânica, Óptica, Ondulatória, Eletromagnetismo e Instrumentação.
 
 O projeto nasce para responder a dois desafios complementares:
 
@@ -20,9 +20,9 @@ O projeto nasce para responder a dois desafios complementares:
 
 ---
 
-## 📚 Fundamentação Teórica e Pedagógica
+## Fundamentação Teórica e Pedagógica
 
-A concepção didática e técnica deste repositório apoia-se diretamente nos documentos e artigos reunidos na pasta [`docs/`](docs/):
+A concepção didática e técnica deste repositório apoia-se nos referenciais da área de Ensino de Física disponíveis em [`docs/artigos-referencia/`](docs/artigos-referencia/):
 
 - **Física em Tempo Real (FTR) e Aprendizagem Ativa** (*Rocha & Guadagnini, 2014*): inspirada na metodologia *Real-Time Physics* (Sokoloff, Laws & Thornton), a aquisição automática de dados permite que os estudantes façam previsões em grupo, observem tabelas e gráficos em tempo real durante a execução do fenômeno e confrontem hipóteses com evidências empíricas.
 - **Ensino de Ciências por Investigação (ENCI) e SEIs** (*Stuchi & Paz, 2021*; *Carvalho, 2010, 2014*): os dispositivos eletrônicos ampliam o alcance de demonstrações investigativas tradicionais (como a dilatação do ar ou transformações gasosas), viabilizando a transição da linguagem coloquial para a formulação matemática e a análise crítica das limitações dos modelos teóricos ideais frente a dados reais e simulações computacionais (como o PhET).
@@ -30,7 +30,7 @@ A concepção didática e técnica deste repositório apoia-se diretamente nos d
 
 ---
 
-## 🏗️ Arquitetura Modular dos Experimentos
+## Arquitetura Modular dos Experimentos
 
 Cada experimento segue uma arquitetura dual que permite transitar entre a demonstração rápida em campo e a análise quantitativa em laboratório ou sala de aula:
 
@@ -50,7 +50,7 @@ flowchart LR
 
 ---
 
-## 🧪 Catálogo de Experimentos
+## Catálogo de Experimentos
 
 Todos os projetos ficam organizados sob [`experimentos/`](experimentos/):
 
@@ -63,14 +63,13 @@ Todos os projetos ficam organizados sob [`experimentos/`](experimentos/):
 
 ---
 
-## 📁 Estrutura Padronizada do Repositório
+## Estrutura Padronizada do Repositório
 
 ```text
 projeto-ensino/
 ├── .gitignore
 ├── README.md
 ├── docs/
-│   ├── resumo-projeto-ensino.pdf
 │   └── artigos-referencia/
 │       ├── rocha-guadagnini-2014-sensor-pressao-manometrica-ftr.pdf
 │       ├── stuchi-2024-parque-do-conhecimento-uesc.pdf
@@ -112,7 +111,7 @@ projeto-ensino/
 
 ---
 
-## 🛠️ Como Reproduzir e Contribuir com Novos Experimentos
+## Como Reproduzir e Contribuir com Novos Experimentos
 
 ### Padrão de Organização para Novos Módulos
 Ao adicionar um novo experimento em `experimentos/<nome-em-kebab-case>/`:
@@ -138,18 +137,14 @@ Todas as alterações neste repositório seguem o padrão de **Commits Semântic
 
 ---
 
-## 📖 Acervo Documental e Referências (`docs/`)
-
-- **Resumo do Projeto de Ensino (2026):**  
-  SARMENTO, E. F.; STUCHI, A. M. *Práticas de ensino de física experimental com tecnologias: uma aplicação no estudo de gases ideais*. 3º Seminário do Programa de Iniciação à Docência — Universidade Estadual de Santa Cruz (UESC), Ilhéus/BA, 2026.  
-  📄 [`docs/resumo-projeto-ensino.pdf`](docs/resumo-projeto-ensino.pdf)
+## Referências Bibliográficas (`docs/artigos-referencia/`)
 
 - **Artigos do Orientador (Prof. Dr. Adriano Marcus Stuchi):**
   - STUCHI, A. M. *Parque do Conhecimento da UESC: 21 anos promovendo popularização da ciência e ensino de física*. **LUMEN ET VIRTUS**, v. 15, n. 39, p. 3752–3766, 2024. DOI: `10.56238/levv15n39-163`.  
-    📄 [`docs/artigos-referencia/stuchi-2024-parque-do-conhecimento-uesc.pdf`](docs/artigos-referencia/stuchi-2024-parque-do-conhecimento-uesc.pdf)
+    [stuchi-2024-parque-do-conhecimento-uesc.pdf](docs/artigos-referencia/stuchi-2024-parque-do-conhecimento-uesc.pdf)
   - STUCHI, A. M.; PAZ, W. L. da. *O experimento de dilatação do ar com Arduino: ampliando possibilidades de utilização na perspectiva do ensino de ciências por investigação*. **Revista do Professor de Física** (UnB), v. 5, n. 3, p. 53–63, 2021. DOI: `10.26512/rpf.v5i3.38436`.  
-    📄 [`docs/artigos-referencia/stuchi-paz-2021-dilatacao-do-ar-arduino-bmp280.pdf`](docs/artigos-referencia/stuchi-paz-2021-dilatacao-do-ar-arduino-bmp280.pdf)
+    [stuchi-paz-2021-dilatacao-do-ar-arduino-bmp280.pdf](docs/artigos-referencia/stuchi-paz-2021-dilatacao-do-ar-arduino-bmp280.pdf)
 
 - **Referência de Instrumentação em Física em Tempo Real (FTR):**
   - ROCHA, F. S. da; GUADAGNINI, P. H. *Projeto de um sensor de pressão manométrica para ensino de física em tempo real*. **Caderno Brasileiro de Ensino de Física**, v. 31, n. 1, p. 124–148, abr. 2014. DOI: `10.5007/2175-7941.2014v31n1p124`.  
-    📄 [`docs/artigos-referencia/rocha-guadagnini-2014-sensor-pressao-manometrica-ftr.pdf`](docs/artigos-referencia/rocha-guadagnini-2014-sensor-pressao-manometrica-ftr.pdf)
+    [rocha-guadagnini-2014-sensor-pressao-manometrica-ftr.pdf](docs/artigos-referencia/rocha-guadagnini-2014-sensor-pressao-manometrica-ftr.pdf)

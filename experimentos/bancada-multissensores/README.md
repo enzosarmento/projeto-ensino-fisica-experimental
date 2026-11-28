@@ -4,7 +4,7 @@ Plataforma integrada de coleta em tempo real via **WebSocket** com múltiplos se
 
 ---
 
-## 🎓 Visão Geral e Aplicação Didática
+## Visão Geral e Aplicação Didática
 
 Projetada para oficinas investigativas e práticas multidisciplinares de Física Experimental (como estudos de **conforto luminoso**, **cinemática com sensor ultrassônico**, **aceleração gravitacional** e **movimentos rotacionais**), esta bancada concentra grandezas de diferentes áreas em um único painel web responsivo acessível via Wi-Fi local.
 
@@ -12,7 +12,7 @@ O firmware detecta automaticamente quais módulos I2C estão presentes na inicia
 
 ---
 
-## 📁 Estrutura do Módulo
+## Estrutura do Módulo
 
 ```text
 bancada-multissensores/
@@ -32,7 +32,7 @@ bancada-multissensores/
 
 ---
 
-## 🔌 Hardware e Esquema de Ligação
+## Hardware e Esquema de Ligação
 
 - **Microcontrolador:** ESP32 DevKit
 - **Sensor de luminosidade:** **BH1750** (I2C `0x23`, amostragem a cada `2000 ms`)
@@ -48,7 +48,7 @@ bancada-multissensores/
 
 ---
 
-## 🚀 Como Compilar e Executar
+## Como Compilar e Executar
 
 ### 1. Compilar o painel web (opcional, se alterar o React)
 ```bash
@@ -73,7 +73,7 @@ npm run build:esp32
 
 ---
 
-## 📊 Formato de Dados e Exportação CSV
+## Formato de Dados e Exportação CSV
 
 - **WebSocket (`ws://192.168.4.1/ws`):** transmite pacotes JSON a cada `100 ms` contendo a lista `sensors` com `id`, `name`, `value`, `unit` e `color` para os canais ativos (`lux_1`, `dist_1`, `accel_x/y/z`, `gyro_x/y/z`).
 - **Exportação CSV (UTF-8 com BOM):**
